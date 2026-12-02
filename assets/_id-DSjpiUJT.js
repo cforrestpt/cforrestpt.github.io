@@ -1,0 +1,1 @@
+import{o as e}from"./matchContext-Dq_BjzfK.js";import{t}from"./AppShell-D1ybslhK.js";import{r as n}from"./index-CxL-Y9O7.js";import{r}from"./Milestones-SdP9K8R5.js";var i=e();function a(){let{id:e}=n.useParams();return(0,i.jsx)(t,{syncBanner:!1,children:(0,i.jsx)(`div`,{className:`mx-auto max-w-lg px-4 pb-6 pt-4`,children:(0,i.jsx)(r,{id:e})})})}export{a as component};
