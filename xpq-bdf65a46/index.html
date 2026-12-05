@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14112b">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="xp quest">
+<title>xp quest</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="app">
+  <header id="hero"></header>
+  <main id="view"></main>
+  <button id="urge-btn" data-testid="urge-btn" aria-label="urge button">⚡ urge</button>
+  <nav id="tabs">
+    <button data-tab="quest" class="on">🗺️<span>quest</span></button>
+    <button data-tab="log">📜<span>proof</span></button>
+    <button data-tab="week">📅<span>week</span></button>
+    <button data-tab="shop" data-testid="tab-shop">🎁<span>shop</span></button>
+    <button data-tab="settings">⚙️<span>setup</span></button>
+  </nav>
+</div>
+<div id="modal" class="hidden"><div id="modal-card"></div></div>
+<div id="toast" class="hidden"></div>
+<canvas id="confetti"></canvas>
+<script src="app.js"></script>
+</body>
+</html>
