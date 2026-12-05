@@ -272,7 +272,7 @@ function viewSettings() {
 }
 
 /* ---------- modal flows ---------- */
-function openModal(html) { $('#modal-card').innerHTML = html; $('#modal').classList.remove('hidden'); }
+function openModal(html) { $('#toast').classList.add('hidden'); $('#modal-card').innerHTML = html; $('#modal').classList.remove('hidden'); }
 function closeModal() { $('#modal').classList.add('hidden'); $('#modal-card').innerHTML = ''; }
 let pending = null; // {action, scores, wild, extra}
 function openRubric(a, opts = {}) {
@@ -299,7 +299,7 @@ function finishRubric() {
 function showResult(x, res, c, dbl) {
   const redMsg = pick(['you showed up when it was hard. that\'s the real stuff.', 'red day and you still did it. that\'s the win.', 'anyone can smash it on green. this one counts double in my book.']);
   const msg = c === 'red' ? redMsg : c === 'yellow' ? pick(['nice. small and done beats big and someday.', 'tidy. proof logged.']) : pick(['nice one, keep rolling if you feel like it.', 'proof logged 💪']);
-  openModal(`<div class="result">${dbl ? '<div class="double" data-testid="double">🎰 DOUBLE XP!</div>' : ''}<div class="xp" data-testid="result-xp">+${res.counted + res.banked}</div>
+  openModal(`<div class="result">${dbl ? '<div class="double" data-testid="double">🎰 DOUBLE XP!</div>' : ''}${c === 'red' ? '<div class="redwin">🔴 red day win</div>' : ''}<div class="xp" data-testid="result-xp">+${res.counted + res.banked}</div>
     ${res.banked ? `<div class="mut" data-testid="result-banked">soft cap hit: ${res.counted} counts today, ${res.banked} went to your bank 🏦 (pays out ${BANK_DRIP} a day)</div>` : ''}
     <div class="msg">${c === 'red' ? '🔴🔥 ' : ''}${msg}</div>
     <button class="go wide" data-act="close" data-testid="result-close">${c === 'red' ? 'hell yeah' : 'sweet'}</button></div>`);
@@ -412,12 +412,12 @@ function toast(m) { const el = $('#toast'); el.textContent = m; el.classList.rem
 function confetti(n) {
   const cv = $('#confetti'), cx = cv.getContext('2d'); cv.width = innerWidth; cv.height = innerHeight;
   const cols = ['#ff3b6b', '#ffc93c', '#2ee59d', '#3cc8ff', '#8b5cff', '#fff'];
-  const ps = [...Array(n)].map(() => ({x: cv.width / 2, y: cv.height * .45, vx: (Math.random() - .5) * 16, vy: -Math.random() * 16 - 4, r: Math.random() * 6 + 4, c: pick(cols), a: Math.random() * 6, life: 0}));
+  const R = Math.random, ps = [...Array(n)].map((_, i) => ({x: R() * cv.width, y: -10 - R() * 160, vx: (R() - .5) * 3, vy: 2 + R() * 3, r: R() * 7 + 5, c: cols[i % cols.length], a: R() * 6, s: R() * .3 - .15}));
   let f = 0;
   (function step() {
     cx.clearRect(0, 0, cv.width, cv.height);
-    for (const p of ps) { p.vy += .45; p.x += p.vx; p.y += p.vy; p.a += .2; cx.save(); cx.translate(p.x, p.y); cx.rotate(p.a); cx.fillStyle = p.c; cx.fillRect(-p.r / 2, -p.r / 2, p.r, p.r * 1.6); cx.restore(); }
-    if (++f < 110) requestAnimationFrame(step); else cx.clearRect(0, 0, cv.width, cv.height);
+    for (const p of ps) { p.vy += .06; p.x += p.vx + Math.sin(f / 10 + p.a) * .8; p.y += p.vy; p.a += p.s; cx.save(); cx.translate(p.x, p.y); cx.rotate(p.a); cx.fillStyle = p.c; cx.fillRect(-p.r / 2, -p.r / 2, p.r, p.r * 1.6); cx.restore(); }
+    if (++f < 200) requestAnimationFrame(step); else cx.clearRect(0, 0, cv.width, cv.height);
   })();
 }
 
